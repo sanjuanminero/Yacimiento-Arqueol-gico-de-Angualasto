@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Angualasto · Período Tardío preincaico · San Juan, Argentina</title>
+<meta name="description" content="Sitio arqueológico de Angualasto, valle de Iglesia, provincia de San Juan. Cultura del Período Tardío preincaico, 1100–1490 d.C." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #1a1410;
+  --ink-soft: #3d2f22;
+  --earth: #7a4a24;
+  --earth-deep: #4a2a10;
+  --ochre: #b5712f;
+  --ochre-light: #d49760;
+  --rust: #a03a20;
+  --indigo: #2e4a6e;
+  --sand: #f2e6d0;
+  --sand-warm: #e8d4b0;
+  --bone: #faf5ea;
+  --stone: #7a6550;
+  --line: rgba(74, 42, 16, 0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* subtle paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.20 0 0 0 0 0.08 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.7;
+}
+
+.stage { position: relative; z-index: 1; }
+
+img, svg { max-width: 100%; display: block; }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(2rem, 5vw, 5rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: linear-gradient(135deg, var(--bone) 0%, var(--sand) 100%);
+  overflow: hidden;
+}
+
+.hero-textile-bg {
+  position: absolute;
+  top: 50%;
+  right: -5vw;
+  width: 60vw;
+  max-width: 750px;
+  transform: translateY(-50%);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s ease-out 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 48px;
+  height: 1px;
+  background: var(--earth-deep);
+}
+
+.hero-main {
+  align-self: center;
+  max-width: 1100px;
+  margin: clamp(2rem, 6vh, 4rem) 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(4rem, 13vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 0.4s forwards;
+}
+
+.hero-subtitle {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.75vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-top: 1.5rem;
+  max-width: 44ch;
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 0.7s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 1s forwards;
+}
+.datum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  border-left: 2px solid var(--ochre);
+  padding-left: 0.85rem;
+}
+.datum strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 1.2s forwards;
+}
+.scroll-hint::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--stone);
+  vertical-align: middle;
+  margin-left: 0.75rem;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+/* ============ QR PORTALS ============ */
+.portals {
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.portals-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+.portals-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  margin-bottom: 0.75rem;
+}
+.portals-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 800px) { .portals-grid { grid-template-columns: 1fr; } }
+
+.portal {
+  background: var(--bone);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.portal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--earth), var(--ochre), var(--earth));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.portal:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -10px rgba(74, 42, 16, 0.3);
+  border-color: var(--ochre);
+}
+.portal:hover::before { transform: scaleX(1); }
+
+.portal-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--ochre);
+  margin-bottom: 0.6rem;
+}
+.portal-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+.portal-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+  max-width: 28ch;
+}
+.portal-qr {
+  background: var(--sand);
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(90, 45, 12, 0.1);
+}
+.portal-qr img { width: 160px; height: 160px; image-rendering: pixelated; }
+.portal-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+}
+.portal-cta::after { content: ' →'; }
+.portal.disabled { opacity: 0.75; }
+.portal.disabled .portal-cta { color: var(--stone); }
+
+/* ============ CHAPTER ============ */
+.chapter {
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+}
+.chapter:nth-child(odd of .chapter) { background: var(--bone); }
+.chapter:nth-child(even of .chapter) {
+  background: linear-gradient(180deg, var(--sand) 0%, var(--bone) 100%);
+}
+
+.chapter-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.chapter.reverse .chapter-inner { direction: rtl; }
+.chapter.reverse .chapter-inner > * { direction: ltr; }
+
+@media (max-width: 900px) {
+  .chapter-inner { grid-template-columns: 1fr; }
+  .chapter.reverse .chapter-inner { direction: ltr; }
+}
+
+.chapter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.chapter-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--ochre);
+}
+.chapter-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+.chapter-body p {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+.chapter-body p:first-child {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink);
+  border-left: 2px solid var(--ochre);
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.chapter-illus {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-shadow: inset 0 0 60px rgba(74, 42, 16, 0.08);
+}
+.chapter-illus svg { width: 100%; height: 100%; }
+.chapter-illus .caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ============ FACTS ============ */
+.facts {
+  background: var(--ink);
+  color: var(--sand);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+.facts::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(181, 113, 47, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(122, 74, 36, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+.facts-inner { max-width: 1300px; margin: 0 auto; position: relative; }
+.facts-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre-light);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+.fact {
+  border-left: 1px solid rgba(242, 230, 208, 0.2);
+  padding-left: 1.25rem;
+}
+.fact-number {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ochre-light);
+  margin-bottom: 0.5rem;
+}
+.fact-number .unit {
+  font-size: 0.45em;
+  font-style: italic;
+  color: var(--sand);
+  margin-left: 0.15em;
+}
+.fact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sand-warm);
+  margin-bottom: 0.6rem;
+  opacity: 0.9;
+}
+.fact-desc { font-size: 0.92rem; line-height: 1.5; opacity: 0.8; }
+
+/* ============ TIMELINE ============ */
+.timeline {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand);
+}
+.timeline-inner { max-width: 1100px; margin: 0 auto; }
+.timeline-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+}
+.timeline-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+}
+.timeline-line { position: relative; padding: 2rem 0; }
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--earth) 10%, var(--earth) 90%, transparent);
+  opacity: 0.4;
+}
+.timeline-events {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+@media (max-width: 700px) { .timeline-events { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; } }
+.event { text-align: center; position: relative; padding-top: 2.25rem; }
+.event::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ochre);
+  box-shadow: 0 0 0 4px rgba(181, 113, 47, 0.22);
+}
+.event-year {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--earth-deep);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+.event-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.4rem;
+}
+.event-desc { font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); max-width: 22ch; margin: 0 auto; }
+
+/* ============ TECH (DAMS) ============ */
+.tech {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand-warm);
+}
+.tech-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 800px) { .tech-inner { grid-template-columns: 1fr; } }
+.tech-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  margin-bottom: 1rem;
+}
+.tech-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.tech p { font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
+.tech-specs {
+  background: var(--bone);
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+}
+.tech-specs dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+.tech-specs div {
+  border-left: 2px solid var(--ochre);
+  padding-left: 0.85rem;
+}
+.tech-specs dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.2rem;
+}
+.tech-specs dd {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.tech-specs dd span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: var(--stone);
+  font-weight: 400;
+  margin-left: 0.2rem;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--ink);
+  color: var(--sand);
+  padding: 3rem clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+}
+@media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ochre-light);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.footer-tagline { font-size: 0.92rem; line-height: 1.55; opacity: 0.75; max-width: 45ch; }
+.footer-block h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre-light);
+  margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+.footer-block ul { list-style: none; font-size: 0.88rem; line-height: 1.7; opacity: 0.85; }
+.footer-block em { font-style: italic; display: block; font-size: 0.75rem; opacity: 0.7; }
+.footer-base {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(242, 230, 208, 0.12);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+
+  <!-- Decorative textile pattern background, inspired by the real piece in the museum -->
+  <svg class="hero-textile-bg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="textilPat" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+        <!-- Stepped motif (escalonado) + spiral (iconografía del cóndor) -->
+        <g fill="none" stroke="#4a2a10" stroke-width="2.5" stroke-linejoin="miter">
+          <!-- diagonal stepped -->
+          <path d="M10 80 L30 80 L30 60 L50 60 L50 40 L70 40 L70 20 L90 20"/>
+          <path d="M10 110 L30 110 L30 90 L50 90 L50 70 L70 70 L70 50 L90 50 L90 30 L110 30"/>
+          <!-- spiral -->
+          <path d="M95 95 C 95 88, 88 88, 88 95 C 88 102, 102 102, 102 88 C 102 80, 85 80, 85 100" />
+        </g>
+      </pattern>
+    </defs>
+    <rect width="600" height="600" fill="url(#textilPat)"/>
+  </svg>
+
+  <div class="hero-eyebrow">San Juan · Argentina · Depto. Iglesia</div>
+
+  <div class="hero-main">
+    <h1 class="hero-title">Angualasto</h1>
+    <p class="hero-subtitle">
+      Sitio arqueológico del Período Tardío preincaico, en el valle de Iglesia, norte de la provincia de San Juan.
+    </p>
+    <div class="hero-meta">
+      <div class="datum">Período<strong>1100 – 1490 d.C.</strong></div>
+      <div class="datum">Ubicación<strong>Valle de Iglesia</strong></div>
+      <div class="datum">Extensión<strong>31 – 35 ha</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span>Guía interactiva · Patrimonio arqueológico</span>
+    <span class="scroll-hint">Escaneá un código abajo</span>
+  </div>
+</section>
+
+<!-- ============ QR PORTALS ============ -->
+<section class="portals">
+  <div class="portals-header">
+    <div class="portals-eyebrow">Tres formas de recorrer el sitio</div>
+    <h2 class="portals-title">Guía interactiva</h2>
+  </div>
+  <div class="portals-grid">
+    <a class="portal" href="https://chatgpt.com/g/g-69e7a8b7640c8191a1db7ae7dff4ac2a-guia-virtual-angualasto" target="_blank" rel="noopener">
+      <div class="portal-num">I · Guía virtual</div>
+      <div class="portal-name">Conversá con la guía</div>
+      <div class="portal-desc">Un asistente entrenado en la arqueología del sitio responde tus preguntas.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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NgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACBxmh6Av+l8ub7828f99ouTPG9q5pV1d9znKTte79R9teNeHe35XTF1vjvezzuuu8Kz/551V+z4bvdlAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAIDEaXoA+E3ny/Xl3z7ut1+c5D1WZl7ZqxVmfo+jzTz1/O743ph6T07dVyt2PN8dZ97x3lix4xmt8GUDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgMRpeoB3e9xv0yMcwtQ+H+18z5fr9Ag/tjLz1PlO7bPn6Hk7Pgsr+3y0610x9c6ZOiPvq+ft+BztyJcNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABIf31+fIwufL9eRdXne434bWXfq3li53pWZj7bPU6b2eUc7PoNHs+M7Z8XR3lcrdjzfFe6N503dG75sAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJD4+P76nJ4BAAD4g3zZAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACDxfzc1qaxAXX0kAAAAAElFTkSuQmCC" alt="QR Guía virtual" /></div>
+      <div class="portal-cta">Abrir chatbot</div>
+    </a>
+    <a class="portal" href="https://kuula.co/post/n1/collection/7M5PC" target="_blank" rel="noopener">
+      <div class="portal-num">II · Recorrido 360°</div>
+      <div class="portal-name">Visita virtual</div>
+      <div class="portal-desc">Tour inmersivo generado a partir del relevamiento fotogramétrico con drones.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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" alt="QR Tour virtual" /></div>
+      <div class="portal-cta">Ingresar al tour</div>
+    </a>
+    <a class="portal disabled" href="#">
+      <div class="portal-num">III · Esta página</div>
+      <div class="portal-name">Registro histórico</div>
+      <div class="portal-desc">Síntesis histórica y referencia visual del sitio.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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" alt="QR Registro" /></div>
+      <div class="portal-cta">Próximamente</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO I: ARQUITECTURA ============ -->
+<section class="chapter">
+  <div class="chapter-inner">
+    <div>
+      <div class="chapter-label">Capítulo I · Arquitectura</div>
+      <h2 class="chapter-title">Vivir bajo tierra</h2>
+      <div class="chapter-body">
+        <p>La aldea combinaba viviendas en superficie, construidas con adobones de barro, con habitaciones semisubterráneas a las que se descendía por escalones.</p>
+        <p>Las casas semisubterráneas eran de planta rectangular o casi circular, hechas de quincha y barro sobre un poste central de sostén. Tenían una única entrada y un fogón cavado en el piso.</p>
+        <p>Tanto las viviendas como los grandes corrales para llamas orientaban sus entradas hacia el este-noreste, para protegerse del viento sur y del Zonda que baja del oeste. Un muro perimetral de barro delimitaba la aldea, sin función defensiva.</p>
+      </div>
+    </div>
+    <div class="chapter-illus">
+      <!-- Illustration: semi-subterranean house cross-section, inspired by museum diorama -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- ground layer -->
+        <rect x="0" y="270" width="400" height="130" fill="#d9b983" opacity="0.5"/>
+        <!-- pit hole -->
+        <path d="M100 270 L100 340 L300 340 L300 270 Z" fill="#7a6550" opacity="0.35"/>
+        <!-- vegetation tufts -->
+        <g stroke="#6b8a4a" stroke-width="1.5" fill="none" opacity="0.7">
+          <path d="M30 270 L32 255 M36 270 L40 250 M42 270 L48 258"/>
+          <path d="M360 270 L362 253 M366 270 L370 248 M374 270 L378 258"/>
+          <path d="M70 270 L72 260 M76 270 L80 253"/>
+          <path d="M330 270 L332 258 M336 270 L340 250"/>
+        </g>
+        <!-- Roof: inverted V (tent-like, matching the diorama) -->
+        <path d="M200 100 L105 270 L295 270 Z" fill="#c4a574" stroke="#5a3a18" stroke-width="2" stroke-linejoin="miter"/>
+        <!-- Roof texture lines (thatched/mud) -->
+        <g stroke="#8a6138" stroke-width="1" fill="none" opacity="0.55">
+          <path d="M200 115 L120 260"/>
+          <path d="M200 130 L135 255"/>
+          <path d="M200 145 L150 250"/>
+          <path d="M200 160 L170 245"/>
+          <path d="M200 175 L190 240"/>
+          <path d="M200 115 L280 260"/>
+          <path d="M200 130 L265 255"/>
+          <path d="M200 145 L250 250"/>
+          <path d="M200 160 L230 245"/>
+          <path d="M200 175 L215 240"/>
+        </g>
+        <!-- central support pole visible in the cut -->
+        <rect x="197" y="110" width="6" height="220" fill="#4a2a10"/>
+        <!-- entrance slit -->
+        <path d="M200 270 L200 100" stroke="#1a1410" stroke-width="1" opacity="0.3" stroke-dasharray="3 3"/>
+        <!-- silhouette of interior space (showing the underground room) -->
+        <path d="M115 270 L115 335 L285 335 L285 270" fill="none" stroke="#1a1410" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+        <!-- "inside" fogón -->
+        <ellipse cx="200" cy="325" rx="20" ry="5" fill="#b5712f" opacity="0.7"/>
+        <circle cx="200" cy="320" r="3" fill="#a03a20"/>
+        <!-- East arrow (orientation) -->
+        <g transform="translate(340 350)" opacity="0.8">
+          <line x1="0" y1="0" x2="25" y2="0" stroke="#4a2a10" stroke-width="1.5"/>
+          <path d="M25 0 L20 -4 L20 4 Z" fill="#4a2a10"/>
+          <text x="12" y="-8" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a2a10" text-anchor="middle">E</text>
+        </g>
+      </svg>
+      <div class="caption">Corte de vivienda semisubterránea</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO II: TEXTILERÍA ============ -->
+<section class="chapter reverse">
+  <div class="chapter-inner">
+    <div>
+      <div class="chapter-label">Capítulo II · Textilería</div>
+      <h2 class="chapter-title">El telar ausente</h2>
+      <div class="chapter-body">
+        <p>Los habitantes del sitio tejieron ponchos, camisetas cosidas por los costados, fajas en tres colores, vinchas de lana y prendas infantiles. No se han encontrado telares, lo que sigue siendo un enigma de la textilería local.</p>
+        <p>Se hilaba con lana de camélido en husos y torteros de madera, hueso o cerámica. Las llamas se criaban separadas por color de pelaje —claras y oscuras— para asegurar hebras diferenciadas en el tejido.</p>
+        <p>La decoración se lograba por selección de tonos naturales de la lana, desde beige casi blanco hasta marrón oscuro, combinados con hilos teñidos en rojo, verde, amarillo y azul. Los motivos, escalonados y espirales, se asocian con atributos del cóndor macho adulto.</p>
+      </div>
+    </div>
+    <div class="chapter-illus">
+      <!-- Illustration: textile pattern, inspired by the actual "TEXTIL PATRON CONDOR" piece -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="360" height="360" fill="#e5ccb0"/>
+        <!-- Horizontal band stripes like the real textile -->
+        <g>
+          <!-- Band 1: rust red with stepped motif -->
+          <rect x="20" y="20" width="360" height="50" fill="#a03a20"/>
+          <g fill="#e5ccb0" stroke="#2e4a6e" stroke-width="2" stroke-linejoin="miter">
+            <path d="M40 62 L60 62 L60 50 L80 50 L80 38 L100 38 L100 26 L120 26 L120 50 L100 50 L100 62 Z"/>
+            <path d="M150 62 L170 62 L170 50 L190 50 L190 38 L210 38 L210 26 L230 26 L230 50 L210 50 L210 62 Z"/>
+            <path d="M260 62 L280 62 L280 50 L300 50 L300 38 L320 38 L320 26 L340 26 L340 50 L320 50 L320 62 Z"/>
+          </g>
+
+          <!-- Band 2: indigo -->
+          <rect x="20" y="75" width="360" height="55" fill="#2e4a6e"/>
+          <g fill="#e5ccb0" stroke="#a03a20" stroke-width="2">
+            <!-- spirals on indigo band -->
+            <circle cx="70" cy="102" r="3"/>
+            <path d="M55 102 C 55 92, 85 92, 85 102 C 85 112, 65 112, 65 100 C 65 96, 78 96, 78 104" fill="none"/>
+            <circle cx="170" cy="102" r="3"/>
+            <path d="M155 102 C 155 92, 185 92, 185 102 C 185 112, 165 112, 165 100 C 165 96, 178 96, 178 104" fill="none"/>
+            <circle cx="270" cy="102" r="3"/>
+            <path d="M255 102 C 255 92, 285 92, 285 102 C 285 112, 265 112, 265 100 C 265 96, 278 96, 278 104" fill="none"/>
+          </g>
+          <!-- stepped row going right -->
+          <g fill="#b5712f">
+            <path d="M110 82 L120 82 L120 92 L130 92 L130 102 L140 102 L140 112 L130 112 L130 102 L120 102 L120 92 L110 92 Z"/>
+            <path d="M210 82 L220 82 L220 92 L230 92 L230 102 L240 102 L240 112 L230 112 L230 102 L220 102 L220 92 L210 92 Z"/>
+            <path d="M310 82 L320 82 L320 92 L330 92 L330 102 L340 102 L340 112 L330 112 L330 102 L320 102 L320 92 L310 92 Z"/>
+          </g>
+
+          <!-- Band 3: cream -->
+          <rect x="20" y="135" width="360" height="40" fill="#e5ccb0"/>
+          <g stroke="#4a2a10" stroke-width="2" fill="none">
+            <!-- chevron -->
+            <path d="M30 160 L50 145 L70 160 L90 145 L110 160 L130 145 L150 160 L170 145 L190 160 L210 145 L230 160 L250 145 L270 160 L290 145 L310 160 L330 145 L350 160"/>
+          </g>
+
+          <!-- Band 4: rust + stepped (reversed) -->
+          <rect x="20" y="180" width="360" height="55" fill="#a03a20"/>
+          <g fill="#e5ccb0" stroke="#2e4a6e" stroke-width="2">
+            <!-- triangular stepped down -->
+            <path d="M40 185 L120 185 L120 195 L110 195 L110 205 L100 205 L100 215 L90 215 L90 225 L80 225 L80 215 L70 215 L70 205 L60 205 L60 195 L40 195 Z"/>
+            <path d="M150 185 L230 185 L230 195 L220 195 L220 205 L210 205 L210 215 L200 215 L200 225 L190 225 L190 215 L180 215 L180 205 L170 205 L170 195 L150 195 Z"/>
+            <path d="M260 185 L340 185 L340 195 L330 195 L330 205 L320 205 L320 215 L310 215 L310 225 L300 225 L300 215 L290 215 L290 205 L280 205 L280 195 L260 195 Z"/>
+          </g>
+
+          <!-- Band 5: indigo with spirals -->
+          <rect x="20" y="240" width="360" height="55" fill="#2e4a6e"/>
+          <g stroke="#e5ccb0" stroke-width="2.5" fill="none">
+            <!-- stepped triangles on indigo -->
+            <path d="M30 290 L50 290 L50 280 L70 280 L70 270 L90 270 L90 260 L110 260 L110 250 L130 250"/>
+            <path d="M150 290 L170 290 L170 280 L190 280 L190 270 L210 270 L210 260 L230 260 L230 250 L250 250"/>
+            <path d="M270 290 L290 290 L290 280 L310 280 L310 270 L330 270 L330 260 L350 260 L350 250"/>
+          </g>
+
+          <!-- Band 6: ochre -->
+          <rect x="20" y="300" width="360" height="45" fill="#b5712f"/>
+          <g stroke="#4a2a10" stroke-width="2" fill="none">
+            <!-- spirals -->
+            <path d="M50 322 C 50 315, 60 315, 60 322 C 60 329, 45 329, 45 320 C 45 313, 65 313, 65 325"/>
+            <path d="M130 322 C 130 315, 140 315, 140 322 C 140 329, 125 329, 125 320 C 125 313, 145 313, 145 325"/>
+            <path d="M210 322 C 210 315, 220 315, 220 322 C 220 329, 205 329, 205 320 C 205 313, 225 313, 225 325"/>
+            <path d="M290 322 C 290 315, 300 315, 300 322 C 300 329, 285 329, 285 320 C 285 313, 305 313, 305 325"/>
+          </g>
+
+          <!-- Band 7: final rust -->
+          <rect x="20" y="350" width="360" height="30" fill="#a03a20"/>
+          <g fill="#e5ccb0">
+            <path d="M40 355 L55 355 L55 365 L65 365 L65 375 L45 375 L45 365 L40 365 Z"/>
+            <path d="M130 355 L145 355 L145 365 L155 365 L155 375 L135 375 L135 365 L130 365 Z"/>
+            <path d="M220 355 L235 355 L235 365 L245 365 L245 375 L225 375 L225 365 L220 365 Z"/>
+            <path d="M310 355 L325 355 L325 365 L335 365 L335 375 L315 375 L315 365 L310 365 Z"/>
+          </g>
+        </g>
+        <!-- Selvedge edges -->
+        <rect x="20" y="20" width="360" height="360" fill="none" stroke="#4a2a10" stroke-width="1.5" opacity="0.4"/>
+      </svg>
+      <div class="caption">Paño con iconografía del cóndor</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="facts">
+  <div class="facts-inner">
+    <div class="facts-title">El sitio en cifras</div>
+    <div class="facts-grid">
+      <div class="fact">
+        <div class="fact-number">35<span class="unit">ha</span></div>
+        <div class="fact-label">Extensión</div>
+        <div class="fact-desc">Superficie máxima del área nuclear de la aldea</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">20<span class="unit">km</span></div>
+        <div class="fact-label">Red hidráulica</div>
+        <div class="fact-desc">Longitud de los canales de riego que partían del río Blanco</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">290<span class="unit">m²</span></div>
+        <div class="fact-label">Corrales</div>
+        <div class="fact-desc">Tamaño de los corrales de llamas para transporte comercial</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">3</div>
+        <div class="fact-label">Tipos de enterratorio</div>
+        <div class="fact-desc">Simples, de pozo y cámara, y urnas de neonatos en las paredes</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">2%</div>
+        <div class="fact-label">Pendiente</div>
+        <div class="fact-desc">Pendiente máxima de los canales para riego controlado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO III: CERÁMICA ============ -->
+<section class="chapter">
+  <div class="chapter-inner">
+    <div>
+      <div class="chapter-label">Capítulo III · Cerámica</div>
+      <h2 class="chapter-title">Vasijas con cara</h2>
+      <div class="chapter-body">
+        <p>La alfarería se clasifica por función: vasijas de almacenaje sin hollín, ollas para cocinar ennegrecidas por el fuego, y grandes urnas funerarias para el entierro de neonatos.</p>
+        <p>Un grupo singular de recipientes y fragmentos presenta "caritas" moldeadas con expresiones de alegría, llanto o asombro, aplicadas al cuerpo de las vasijas.</p>
+        <p>La cerámica clásica Angualasto —pasta rosada, pintura negra sobre engobe rojo— incluye decoración con motivos del cóndor, geométricos y, ocasionalmente, combinaciones con diseños foráneos procedentes del norte de Chile y el noroeste argentino.</p>
+      </div>
+    </div>
+    <div class="chapter-illus">
+      <!-- Illustration: ceramic vessel with face, inspired by ARTE EN CERAMICA piece -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c08050"/>
+            <stop offset="100%" stop-color="#8a5028"/>
+          </linearGradient>
+        </defs>
+        <!-- vessel silhouette: restricted jar -->
+        <path d="M140 100
+                 L140 130
+                 C 140 140, 120 150, 115 180
+                 C 110 220, 120 260, 130 290
+                 C 140 320, 170 340, 200 340
+                 C 230 340, 260 320, 270 290
+                 C 280 260, 290 220, 285 180
+                 C 280 150, 260 140, 260 130
+                 L260 100 Z"
+              fill="url(#vaseGrad)" stroke="#4a2a10" stroke-width="2"/>
+
+        <!-- texture cracks/age -->
+        <g stroke="#4a2a10" stroke-width="0.8" fill="none" opacity="0.35">
+          <path d="M170 160 L180 200 L175 240"/>
+          <path d="M220 170 L215 210 L225 250 L220 290"/>
+          <path d="M145 200 L160 230"/>
+          <path d="M270 210 L255 250"/>
+        </g>
+
+        <!-- Face, inspired by "caritas de cerámica" photo -->
+        <!-- central concentric circle (eye of condor motif as the face center) -->
+        <circle cx="200" cy="215" r="42" fill="none" stroke="#3a1a08" stroke-width="2" opacity="0.5"/>
+        <!-- eyes -->
+        <g fill="#3a1a08">
+          <!-- left eye: concentric -->
+          <circle cx="180" cy="205" r="7" fill="none" stroke="#3a1a08" stroke-width="2"/>
+          <circle cx="180" cy="205" r="3"/>
+          <!-- right eye -->
+          <circle cx="220" cy="205" r="7" fill="none" stroke="#3a1a08" stroke-width="2"/>
+          <circle cx="220" cy="205" r="3"/>
+        </g>
+        <!-- nose (small vertical line with flare) -->
+        <path d="M200 215 L198 230 L202 230 Z" fill="#3a1a08"/>
+        <!-- mouth: closed line with marks (like the real face) -->
+        <g stroke="#3a1a08" stroke-width="1.5" fill="none">
+          <path d="M185 245 L215 245"/>
+          <path d="M188 242 L188 248 M194 242 L194 248 M200 242 L200 248 M206 242 L206 248 M212 242 L212 248"/>
+        </g>
+
+        <!-- decorative band at neck -->
+        <rect x="145" y="105" width="110" height="4" fill="#3a1a08" opacity="0.75"/>
+        <rect x="145" y="118" width="110" height="2" fill="#3a1a08" opacity="0.6"/>
+
+        <!-- shadow on ground -->
+        <ellipse cx="200" cy="355" rx="80" ry="6" fill="#1a1410" opacity="0.15"/>
+      </svg>
+      <div class="caption">Recipiente cerámico con carita modelada</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO IV: INTERCAMBIO ============ -->
+<section class="chapter reverse">
+  <div class="chapter-inner">
+    <div>
+      <div class="chapter-label">Capítulo IV · Intercambio</div>
+      <h2 class="chapter-title">Caravanas trasandinas</h2>
+      <div class="chapter-body">
+        <p>Angualasto participó en redes de intercambio que unían los valles preandinos con el noroeste argentino, el norte de Chile y la costa sur del Perú.</p>
+        <p>Las caravanas de llamas, documentadas en petroglifos de la zona, transportaban productos agrícolas hacia el oeste y el norte, y traían metales —bronce, cobre, ocasionalmente oro—, cerámica foránea, tabletas para sustancias rituales, turquesas para mosaicos y valvas del Pacífico para cuentas.</p>
+        <p>No se han encontrado evidencias de fundición en el sitio: las piezas metálicas llegaron manufacturadas. Algunos diseños representan fauna del noroeste —no local—, lo que ratifica su procedencia foránea.</p>
+      </div>
+    </div>
+    <div class="chapter-illus">
+      <!-- Caravan illustration: llamas carrying loads across mountains -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky gradient -->
+        <defs>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e5ccb0"/>
+            <stop offset="100%" stop-color="#f2e6d0"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="400" height="400" fill="url(#skyGrad)"/>
+
+        <!-- Distant mountain range (Cordillera) -->
+        <path d="M0 220 L40 160 L75 200 L120 140 L165 190 L210 130 L260 180 L310 150 L360 200 L400 175 L400 250 L0 250 Z"
+              fill="#7a6550" opacity="0.65"/>
+        <!-- Snow on peaks -->
+        <g fill="#faf5ea" opacity="0.75">
+          <path d="M120 140 L130 155 L115 155 L110 150 Z"/>
+          <path d="M210 130 L222 148 L200 148 L198 143 Z"/>
+          <path d="M310 150 L320 165 L302 165 L300 160 Z"/>
+        </g>
+        <!-- Second mountain range (closer) -->
+        <path d="M0 260 L50 220 L100 245 L170 215 L230 240 L290 220 L360 248 L400 235 L400 290 L0 290 Z"
+              fill="#5a3a18" opacity="0.55"/>
+
+        <!-- Ground (valley floor) -->
+        <rect x="0" y="290" width="400" height="110" fill="#d9b983" opacity="0.6"/>
+        <g stroke="#8a6138" stroke-width="0.8" fill="none" opacity="0.4">
+          <path d="M0 310 L400 305"/>
+          <path d="M0 335 L400 330"/>
+          <path d="M0 360 L400 358"/>
+        </g>
+
+        <!-- Caravan: 3 llamas with loads -->
+        <g>
+          <!-- Llama 1 (front, largest) -->
+          <g transform="translate(260 300)">
+            <!-- body -->
+            <ellipse cx="0" cy="15" rx="30" ry="13" fill="#c08050" stroke="#4a2a10" stroke-width="1.5"/>
+            <!-- neck -->
+            <path d="M20 10 Q 30 -15 35 -25 L 40 -25 Q 38 -12 28 5 Z" fill="#c08050" stroke="#4a2a10" stroke-width="1.5"/>
+            <!-- head -->
+            <ellipse cx="38" cy="-28" rx="8" ry="5" fill="#c08050" stroke="#4a2a10" stroke-width="1.5"/>
+            <!-- ears -->
+            <path d="M33 -32 L32 -40 L36 -34 Z" fill="#4a2a10"/>
+            <path d="M39 -32 L40 -40 L42 -33 Z" fill="#4a2a10"/>
+            <!-- eye -->
+            <circle cx="41" cy="-28" r="1" fill="#1a1410"/>
+            <!-- legs -->
+            <rect x="-22" y="26" width="3" height="18" fill="#4a2a10"/>
+            <rect x="-10" y="26" width="3" height="18" fill="#4a2a10"/>
+            <rect x="8" y="26" width="3" height="18" fill="#4a2a10"/>
+            <rect x="20" y="26" width="3" height="18" fill="#4a2a10"/>
+            <!-- tail -->
+            <path d="M-28 10 L-35 5 L-32 15 Z" fill="#c08050" stroke="#4a2a10" stroke-width="1.2"/>
+            <!-- load bag (on back) -->
+            <rect x="-15" y="-5" width="28" height="18" fill="#a03a20" stroke="#4a2a10" stroke-width="1.2"/>
+            <line x1="-15" y1="2" x2="13" y2="2" stroke="#e5ccb0" stroke-width="1"/>
+            <!-- rope binding -->
+            <path d="M-10 -5 L-10 15" stroke="#2e4a6e" stroke-width="1" opacity="0.7"/>
+            <path d="M8 -5 L8 15" stroke="#2e4a6e" stroke-width="1" opacity="0.7"/>
+          </g>
+
+          <!-- Llama 2 (middle) -->
+          <g transform="translate(180 320) scale(0.85)">
+            <ellipse cx="0" cy="15" rx="28" ry="12" fill="#a87848" stroke="#4a2a10" stroke-width="1.5"/>
+            <path d="M18 10 Q 28 -13 32 -22 L 37 -22 Q 35 -10 26 5 Z" fill="#a87848" stroke="#4a2a10" stroke-width="1.5"/>
+            <ellipse cx="35" cy="-25" rx="7" ry="4" fill="#a87848" stroke="#4a2a10" stroke-width="1.5"/>
+            <path d="M30 -28 L29 -35 L33 -30 Z" fill="#4a2a10"/>
+            <path d="M36 -28 L37 -35 L39 -29 Z" fill="#4a2a10"/>
+            <circle cx="38" cy="-25" r="1" fill="#1a1410"/>
+            <rect x="-20" y="25" width="3" height="17" fill="#4a2a10"/>
+            <rect x="-8" y="25" width="3" height="17" fill="#4a2a10"/>
+            <rect x="7" y="25" width="3" height="17" fill="#4a2a10"/>
+            <rect x="18" y="25" width="3" height="17" fill="#4a2a10"/>
+            <path d="M-26 10 L-32 6 L-30 14 Z" fill="#a87848" stroke="#4a2a10" stroke-width="1.2"/>
+            <rect x="-14" y="-3" width="26" height="16" fill="#b5712f" stroke="#4a2a10" stroke-width="1.2"/>
+          </g>
+
+          <!-- Llama 3 (back, smallest) -->
+          <g transform="translate(110 335) scale(0.7)">
+            <ellipse cx="0" cy="15" rx="26" ry="11" fill="#7a5030" stroke="#4a2a10" stroke-width="1.5"/>
+            <path d="M16 10 Q 26 -12 30 -20 L 34 -20 Q 32 -8 24 5 Z" fill="#7a5030" stroke="#4a2a10" stroke-width="1.5"/>
+            <ellipse cx="33" cy="-22" rx="6" ry="4" fill="#7a5030" stroke="#4a2a10" stroke-width="1.5"/>
+            <circle cx="36" cy="-22" r="1" fill="#1a1410"/>
+            <rect x="-18" y="24" width="3" height="16" fill="#4a2a10"/>
+            <rect x="-6" y="24" width="3" height="16" fill="#4a2a10"/>
+            <rect x="6" y="24" width="3" height="16" fill="#4a2a10"/>
+            <rect x="16" y="24" width="3" height="16" fill="#4a2a10"/>
+            <rect x="-13" y="-2" width="24" height="15" fill="#2e4a6e" stroke="#4a2a10" stroke-width="1.2"/>
+          </g>
+
+        </g>
+
+        <!-- Sun -->
+        <circle cx="80" cy="80" r="22" fill="#d49760" opacity="0.5"/>
+        <circle cx="80" cy="80" r="14" fill="#b5712f" opacity="0.7"/>
+      </svg>
+      <div class="caption">Caravana de llamas · rutas trasandinas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO V: FUNERARIO ============ -->
+<section class="chapter">
+  <div class="chapter-inner">
+    <div>
+      <div class="chapter-label">Capítulo V · Prácticas funerarias</div>
+      <h2 class="chapter-title">Tres formas de enterrar</h2>
+      <div class="chapter-body">
+        <p>Las excavaciones sistemáticas documentaron tres modalidades de entierro en Angualasto, sin un orden ni señalamiento superficial evidente, y ubicadas tanto dentro como fuera de las viviendas.</p>
+        <p>La forma más frecuente: cadáveres adultos o infantiles en posición flexionada, decúbito lateral, envueltos en varias capas de tejidos prendidos con espinas de algarrobo y atados con cordeles. El ajuar incluía vasijas, cestos, calabazas y palos cavadores.</p>
+        <p>Una segunda modalidad empleaba tumbas de pozo y cámara lateral, de hasta 1,70 m de profundidad. La tercera, singular del sitio: urnas de cerámica mal cocida, colocadas en el interior de las viviendas, con neonatos depositados sobre arena fina y astringente. Las urnas podían reutilizarse ante sucesivos fallecimientos.</p>
+      </div>
+    </div>
+    <div class="chapter-illus">
+      <!-- Funerary urn illustration -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ground section (wall of house where urn is buried) -->
+        <rect x="0" y="250" width="400" height="150" fill="#c9a878" opacity="0.5"/>
+        <!-- Stratigraphy lines -->
+        <g stroke="#8a6138" stroke-width="0.6" fill="none" opacity="0.35">
+          <path d="M0 280 L400 285"/>
+          <path d="M0 330 L400 332"/>
+          <path d="M0 370 L400 370"/>
+        </g>
+
+        <!-- Wall mud texture -->
+        <g fill="#8a6138" opacity="0.3">
+          <circle cx="30" cy="260" r="3"/>
+          <circle cx="60" cy="275" r="2"/>
+          <circle cx="360" cy="265" r="2.5"/>
+          <circle cx="340" cy="285" r="3"/>
+          <circle cx="20" cy="320" r="2"/>
+          <circle cx="380" cy="340" r="2.5"/>
+        </g>
+
+        <!-- Urn (pear-shaped, buried in the wall) -->
+        <g transform="translate(200 280)">
+          <!-- Urn body (inverted pear shape as described) -->
+          <path d="M-45 0
+                   C -50 -10, -60 20, -55 50
+                   C -50 85, -30 105, 0 105
+                   C 30 105, 50 85, 55 50
+                   C 60 20, 50 -10, 45 0
+                   Z"
+                fill="#9a5828" stroke="#4a2a10" stroke-width="2"/>
+
+          <!-- soot marks -->
+          <g fill="#1a1410" opacity="0.25">
+            <ellipse cx="-35" cy="50" rx="12" ry="25"/>
+            <ellipse cx="38" cy="70" rx="10" ry="20"/>
+          </g>
+
+          <!-- Decorated lid on top -->
+          <path d="M-50 0
+                   L-55 -20
+                   Q 0 -45, 55 -20
+                   L50 0
+                   Z"
+                fill="#d9a066" stroke="#4a2a10" stroke-width="2"/>
+
+          <!-- Decoration on lid: condor wing / stepped motif -->
+          <g fill="#1a1410">
+            <!-- wing feathers (elongated triangles) -->
+            <path d="M-30 -12 L-25 -28 L-20 -12 Z"/>
+            <path d="M-15 -12 L-10 -32 L-5 -12 Z"/>
+            <path d="M0 -12 L5 -35 L10 -12 Z"/>
+            <path d="M15 -12 L20 -32 L25 -12 Z"/>
+            <path d="M30 -12 L35 -28 L40 -12 Z"/>
+          </g>
+
+          <!-- base mud cylinder supports -->
+          <rect x="-25" y="100" width="8" height="15" fill="#4a2a10" opacity="0.7"/>
+          <rect x="17" y="100" width="8" height="15" fill="#4a2a10" opacity="0.7"/>
+
+          <!-- sand inside (visible through crack) -->
+          <path d="M-35 40 L35 40 L30 80 L-30 80 Z" fill="#e5ccb0" opacity="0.45"/>
+        </g>
+
+        <!-- Label lines -->
+        <g stroke="#4a2a10" stroke-width="0.8" fill="none" opacity="0.5">
+          <line x1="260" y1="265" x2="320" y2="230"/>
+          <line x1="260" y1="360" x2="320" y2="370"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="8" fill="#4a2a10" opacity="0.7" letter-spacing="1">
+          <text x="322" y="228">TAPA DECORADA</text>
+          <text x="322" y="375">CILINDROS DE BARRO</text>
+        </g>
+
+        <!-- Ground line at top of wall -->
+        <line x1="0" y1="250" x2="400" y2="250" stroke="#4a2a10" stroke-width="1" opacity="0.5"/>
+        <g font-family="JetBrains Mono, monospace" font-size="7" fill="#4a2a10" opacity="0.55" letter-spacing="1">
+          <text x="10" y="244">PISO DE LA VIVIENDA</text>
+        </g>
+      </svg>
+      <div class="caption">Urna funeraria en muro de vivienda</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="timeline">
+  <div class="timeline-inner">
+    <div class="timeline-eyebrow">Cronología</div>
+    <h2 class="timeline-title">El sitio en el tiempo</h2>
+    <div class="timeline-line">
+      <div class="timeline-events">
+        <div class="event">
+          <div class="event-year">1100</div>
+          <div class="event-label">Origen</div>
+          <div class="event-desc">Comienza el desarrollo agropecuario tardío en los valles preandinos.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1200–1400</div>
+          <div class="event-label">Auge</div>
+          <div class="event-desc">Red hidráulica, intercambio trasandino, ganadería de llama intensiva.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1460</div>
+          <div class="event-label">Declive</div>
+          <div class="event-desc">Se abandonan las labores agrícolas intensivas. Reorganización regional.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1480</div>
+          <div class="event-label">Dominio inca</div>
+          <div class="event-desc">Llegada del Tawantinsuyu. La aldea deja de funcionar como centro activo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH ============ -->
+<section class="tech">
+  <div class="tech-inner">
+    <div>
+      <div class="tech-eyebrow">Relevamiento digital 2025</div>
+      <h2 class="tech-title">Fotogrametría con dron</h2>
+      <p>El modelo tridimensional que sostiene el recorrido virtual fue generado a partir de vuelos de dron y puntos de apoyo georreferenciados con GPS diferencial contra la estación permanente RODE de la Red RAMSAC nacional.</p>
+    </div>
+    <div class="tech-specs">
+      <dl>
+        <div><dt>Imágenes</dt><dd>1.185 <span>/ 100 %</span></dd></div>
+        <div><dt>GSD</dt><dd>2,58 <span>cm/px</span></dd></div>
+        <div><dt>Puntos</dt><dd>1,24 <span>M</span></dd></div>
+        <div><dt>RMS</dt><dd>0,013 <span>m</span></dd></div>
+        <div><dt>Altura vuelo</dt><dd>180 <span>m</span></dd></div>
+        <div><dt>Sistema</dt><dd>POSGAR 07 <span>Faja 2</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Angualasto</div>
+      <p class="footer-tagline">
+        Yacimiento arqueológico declarado Bien del Patrimonio Cultural Provincial (Ley N.º 7.300) y Lugar Histórico Nacional (Decreto 2.154/09).
+      </p>
+    </div>
+    <div class="footer-block">
+      <h4>Fuentes</h4>
+      <ul>
+        <li>Michieli, C. T.<em>Arqueología de Angualasto, 2015</em></li>
+        <li>Gambier, M.<em>Prehistoria de San Juan, 2000</em></li>
+        <li>Instituto Gambier · FFHA UNSJ</li>
+      </ul>
+    </div>
+    <div class="footer-block">
+      <h4>Relevamiento</h4>
+      <ul>
+        <li>DAMS S.R.L.<em>Topografía · fotogrametría</em></li>
+        <li>Arqueo Ambiental<em>Consultores arqueológicos</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© Angualasto · Guía patrimonial</span>
+    <span>San Juan · Argentina</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
