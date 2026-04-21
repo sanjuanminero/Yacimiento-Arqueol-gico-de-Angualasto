@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Angualasto · Período Tardío preincaico · San Juan, Argentina</title>
+<meta name="description" content="Sitio arqueológico de Angualasto, valle de Iglesia, provincia de San Juan. Cultura del Período Tardío preincaico, 1100–1490 d.C." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #1a1410;
+  --ink-soft: #3d2f22;
+  --earth: #7a4a24;
+  --earth-deep: #4a2a10;
+  --ochre: #b5712f;
+  --ochre-light: #d49760;
+  --sand: #f2e6d0;
+  --sand-warm: #e8d4b0;
+  --bone: #faf5ea;
+  --stone: #7a6550;
+  --line: rgba(74, 42, 16, 0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* subtle paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.20 0 0 0 0 0.08 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.7;
+}
+
+.stage { position: relative; z-index: 1; }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(2rem, 5vw, 5rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: linear-gradient(135deg, var(--bone) 0%, var(--sand) 100%);
+  overflow: hidden;
+}
+
+/* Geometric pattern (abstract stepped/spiral — textile motif, decorative only) */
+.hero-pattern {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 45%;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--earth-deep) 2px, transparent 2px),
+    linear-gradient(0deg, var(--earth-deep) 2px, transparent 2px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to left, black 0%, black 60%, transparent 100%);
+}
+
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s ease-out 0.2s forwards;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 48px;
+  height: 1px;
+  background: var(--earth-deep);
+}
+
+.hero-main {
+  align-self: center;
+  max-width: 1100px;
+  margin: clamp(2rem, 6vh, 4rem) 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(4rem, 13vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 0.4s forwards;
+}
+
+.hero-subtitle {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.75vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-top: 1.5rem;
+  max-width: 44ch;
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 0.7s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: clamp(2rem, 5vh, 3rem);
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 1s forwards;
+}
+.datum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  border-left: 2px solid var(--ochre);
+  padding-left: 0.85rem;
+}
+.datum strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out 1.2s forwards;
+}
+.scroll-hint::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--stone);
+  vertical-align: middle;
+  margin-left: 0.75rem;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+/* ============ QR PORTALS ============ */
+.portals {
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.portals-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+.portals-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  margin-bottom: 0.75rem;
+}
+.portals-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 800px) { .portals-grid { grid-template-columns: 1fr; } }
+
+.portal {
+  background: var(--bone);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.portal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--earth), var(--ochre), var(--earth));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.portal:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -10px rgba(74, 42, 16, 0.3);
+  border-color: var(--ochre);
+}
+.portal:hover::before { transform: scaleX(1); }
+
+.portal-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--ochre);
+  margin-bottom: 0.6rem;
+}
+.portal-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+.portal-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+  max-width: 28ch;
+}
+.portal-qr {
+  background: var(--sand);
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(90, 45, 12, 0.1);
+}
+.portal-qr img { width: 160px; height: 160px; image-rendering: pixelated; display: block; }
+.portal-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+}
+.portal-cta::after { content: ' →'; }
+.portal.disabled { opacity: 0.75; }
+.portal.disabled .portal-cta { color: var(--stone); }
+
+/* ============ SÍNTESIS (editorial text sections) ============ */
+.synthesis {
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--bone);
+}
+.synthesis-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.synthesis-header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.synthesis-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+}
+.synthesis-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4vw, 4rem);
+}
+@media (max-width: 780px) { .topics { grid-template-columns: 1fr; } }
+
+.topic {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.topic::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--ochre);
+}
+.topic-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 0.75rem;
+}
+.topic-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+.topic-body p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 0.85rem;
+}
+
+/* ============ FACTS ============ */
+.facts {
+  background: var(--ink);
+  color: var(--sand);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+.facts::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(181, 113, 47, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(122, 74, 36, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+.facts-inner { max-width: 1300px; margin: 0 auto; position: relative; }
+.facts-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre-light);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+.fact {
+  border-left: 1px solid rgba(242, 230, 208, 0.2);
+  padding-left: 1.25rem;
+}
+.fact-number {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ochre-light);
+  margin-bottom: 0.5rem;
+}
+.fact-number .unit {
+  font-size: 0.45em;
+  font-style: italic;
+  color: var(--sand);
+  margin-left: 0.15em;
+}
+.fact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sand-warm);
+  margin-bottom: 0.6rem;
+  opacity: 0.9;
+}
+.fact-desc { font-size: 0.92rem; line-height: 1.5; opacity: 0.8; }
+
+/* ============ TIMELINE ============ */
+.timeline {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand);
+}
+.timeline-inner { max-width: 1100px; margin: 0 auto; }
+.timeline-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+}
+.timeline-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+}
+.timeline-line { position: relative; padding: 2rem 0; }
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--earth) 10%, var(--earth) 90%, transparent);
+  opacity: 0.4;
+}
+.timeline-events {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+@media (max-width: 700px) { .timeline-events { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; } }
+.event { text-align: center; position: relative; padding-top: 2.25rem; }
+.event::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ochre);
+  box-shadow: 0 0 0 4px rgba(181, 113, 47, 0.22);
+}
+.event-year {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--earth-deep);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+.event-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.4rem;
+}
+.event-desc { font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); max-width: 22ch; margin: 0 auto; }
+
+/* ============ FICHA (data table strip) ============ */
+.ficha {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--bone);
+}
+.ficha-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+@media (max-width: 780px) { .ficha-inner { grid-template-columns: 1fr; } }
+.ficha-header .ficha-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 1rem;
+}
+.ficha-header h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ficha-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 500px) { .ficha-table { grid-template-columns: 1fr; } }
+.ficha-row {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ficha-row:nth-child(odd) { padding-right: clamp(1rem, 2vw, 2rem); }
+.ficha-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.3rem;
+}
+.ficha-val {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.ficha-val span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--stone);
+  font-style: italic;
+  display: block;
+  margin-top: 0.1rem;
+}
+
+/* ============ TECH (DAMS) ============ */
+.tech {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  background: var(--sand-warm);
+}
+.tech-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 800px) { .tech-inner { grid-template-columns: 1fr; } }
+.tech-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--earth-deep);
+  margin-bottom: 1rem;
+}
+.tech-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.tech p { font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
+.tech-specs {
+  background: var(--bone);
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+}
+.tech-specs dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+.tech-specs div {
+  border-left: 2px solid var(--ochre);
+  padding-left: 0.85rem;
+}
+.tech-specs dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.2rem;
+}
+.tech-specs dd {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.tech-specs dd span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: var(--stone);
+  font-weight: 400;
+  margin-left: 0.2rem;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--ink);
+  color: var(--sand);
+  padding: 3rem clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+}
+@media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ochre-light);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.footer-tagline { font-size: 0.92rem; line-height: 1.55; opacity: 0.75; max-width: 45ch; }
+.footer-block h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ochre-light);
+  margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+.footer-block ul { list-style: none; font-size: 0.88rem; line-height: 1.7; opacity: 0.85; }
+.footer-block em { font-style: italic; display: block; font-size: 0.75rem; opacity: 0.7; }
+.footer-base {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(242, 230, 208, 0.12);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-eyebrow">San Juan · Argentina · Depto. Iglesia</div>
+
+  <div class="hero-main">
+    <h1 class="hero-title">Angualasto</h1>
+    <p class="hero-subtitle">
+      Sitio arqueológico del Período Tardío preincaico, en el valle de Iglesia, norte de la provincia de San Juan.
+    </p>
+    <div class="hero-meta">
+      <div class="datum">Período<strong>1100 – 1490 d.C.</strong></div>
+      <div class="datum">Ubicación<strong>Valle de Iglesia</strong></div>
+      <div class="datum">Extensión<strong>31 – 35 ha</strong></div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span>Guía interactiva · Patrimonio arqueológico</span>
+    <span class="scroll-hint">Escaneá un código abajo</span>
+  </div>
+</section>
+
+<!-- ============ QR PORTALS ============ -->
+<section class="portals">
+  <div class="portals-header">
+    <div class="portals-eyebrow">Tres formas de recorrer el sitio</div>
+    <h2 class="portals-title">Guía interactiva</h2>
+  </div>
+  <div class="portals-grid">
+    <a class="portal" href="https://chatgpt.com/g/g-69e7a8b7640c8191a1db7ae7dff4ac2a-guia-virtual-angualasto" target="_blank" rel="noopener">
+      <div class="portal-num">I · Guía virtual</div>
+      <div class="portal-name">Conversá con la guía</div>
+      <div class="portal-desc">Un asistente entrenado en la arqueología del sitio responde tus preguntas.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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NgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACBxmh6Av+l8ub7828f99ouTPG9q5pV1d9znKTte79R9teNeHe35XTF1vjvezzuuu8Kz/551V+z4bvdlAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAIDEaXoA+E3ny/Xl3z7ut1+c5D1WZl7ZqxVmfo+jzTz1/O743ph6T07dVyt2PN8dZ97x3lix4xmt8GUDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgMRpeoB3e9xv0yMcwtQ+H+18z5fr9Ag/tjLz1PlO7bPn6Hk7Pgsr+3y0610x9c6ZOiPvq+ft+BztyJcNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABJiAwAASIgNAAAgITYAAICE2AAAABIf31+fIwufL9eRdXne434bWXfq3li53pWZj7bPU6b2eUc7PoNHs+M7Z8XR3lcrdjzfFe6N503dG75sAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJAQGwAAQEJsAAAACbEBAAAkxAYAAJD4+P76nJ4BAAD4g3zZAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACAhNgAAgITYAAAAEmIDAABIiA0AACDxfzc1qaxAXX0kAAAAAElFTkSuQmCC" alt="QR Guía virtual" /></div>
+      <div class="portal-cta">Abrir chatbot</div>
+    </a>
+    <a class="portal" href="https://kuula.co/post/n1/collection/7M5PC" target="_blank" rel="noopener">
+      <div class="portal-num">II · Recorrido 360°</div>
+      <div class="portal-name">Visita virtual</div>
+      <div class="portal-desc">Tour inmersivo generado a partir del relevamiento fotogramétrico con drones.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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" alt="QR Tour virtual" /></div>
+      <div class="portal-cta">Ingresar al tour</div>
+    </a>
+    <a class="portal disabled" href="#">
+      <div class="portal-num">III · Esta página</div>
+      <div class="portal-name">Registro histórico</div>
+      <div class="portal-desc">Síntesis histórica y referencia del sitio arqueológico.</div>
+      <div class="portal-qr"><img src="data:image/png;base64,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" alt="QR Registro" /></div>
+      <div class="portal-cta">Próximamente</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SÍNTESIS (editorial) ============ -->
+<section class="synthesis">
+  <div class="synthesis-inner">
+    <div class="synthesis-header">
+      <div class="synthesis-eyebrow">Síntesis histórica</div>
+      <h2 class="synthesis-title">La cultura Angualasto</h2>
+    </div>
+
+    <div class="topics">
+
+      <div class="topic">
+        <div class="topic-label">I · Ocupación y territorio</div>
+        <h3 class="topic-title">Una aldea en el valle</h3>
+        <div class="topic-body">
+          <p>El sitio se ubica en la margen derecha del río Blanco, al pie de los cordones orientales de la Cordillera Frontal. La aldea abarcaba entre 31 y 35 hectáreas, con dos sectores funcionales: viviendas y grandes corrales de barro amasado para la cría de llamas.</p>
+          <p>Un muro perimetral de baja altura, de delimitación y no defensivo, rodeaba el conjunto. Las entradas de casas y corrales se orientaban al este-noreste, para mitigar el viento sur y el Zonda del oeste.</p>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-label">II · Arquitectura doméstica</div>
+        <h3 class="topic-title">Vivir en dos niveles</h3>
+        <div class="topic-body">
+          <p>Las viviendas combinaron estructuras en superficie construidas con adobones de barro amasado, con habitaciones semisubterráneas a las que se descendía por escalones.</p>
+          <p>Las casas semisubterráneas eran de quincha y barro sobre un poste central de sostén, con fogones de barro para brasas y, en algunos casos, tumbas excavadas en el piso. La planta era rectangular o casi circular, con una única entrada.</p>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-label">III · Producción agrícola</div>
+        <h3 class="topic-title">Agua y camellones</h3>
+        <div class="topic-body">
+          <p>La agricultura era intensiva sobre campos de cultivo en forma de camellones, asociados a una extensa red hidráulica que partía del río Blanco y de arroyos subsidiarios. Los canales recorrían tramos de entre 5 y 20 kilómetros, con pendientes que no superan el 2%.</p>
+          <p>Los cultivos documentados incluyen maíz —de mejor calidad que en etapas anteriores—, poroto, zapallo, calabaza y quínoa. La dieta se completaba con huevos de ñandú y pesca.</p>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-label">IV · Textilería</div>
+        <h3 class="topic-title">El telar ausente</h3>
+        <div class="topic-body">
+          <p>Se tejieron ponchos, camisetas cosidas por los costados, fajas tricolores, vinchas y prendas infantiles con lana de camélido, hiladas con husos y torteros. Paradójicamente, no se han encontrado telares en el sitio.</p>
+          <p>Las llamas se criaban separadas por color de pelaje —claras y oscuras— para obtener hebras diferenciadas. La decoración combinaba tonos naturales con hilos teñidos en rojo, verde, amarillo y azul, en motivos escalonados y espirales.</p>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-label">V · Intercambio trasandino</div>
+        <h3 class="topic-title">Caravanas y rutas</h3>
+        <div class="topic-body">
+          <p>Angualasto participó en redes de intercambio que unían los valles preandinos con el noroeste argentino, el norte de Chile y la costa sur del Perú. Las caravanas de llamas están documentadas en petroglifos.</p>
+          <p>Se importaban metales —bronce, cobre y ocasionalmente oro—, cerámica foránea, tabletas para sustancias rituales, turquesas y valvas del Pacífico. No se registra fundición local.</p>
+        </div>
+      </div>
+
+      <div class="topic">
+        <div class="topic-label">VI · Prácticas funerarias</div>
+        <h3 class="topic-title">Tres modalidades de entierro</h3>
+        <div class="topic-body">
+          <p>Los entierros se distribuían dentro y fuera de las viviendas, sin un patrón fijo de ubicación. Los cuerpos se disponían en posición flexionada, decúbito lateral, envueltos en varias capas de tejidos.</p>
+          <p>Se documentan tumbas simples, tumbas de pozo y cámara de hasta 1,70 m de profundidad, y urnas de cerámica —en el interior de las viviendas— con neonatos depositados sobre arena fina. Las urnas podían reutilizarse en sucesivos enterratorios.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="facts">
+  <div class="facts-inner">
+    <div class="facts-title">El sitio en cifras</div>
+    <div class="facts-grid">
+      <div class="fact">
+        <div class="fact-number">35<span class="unit">ha</span></div>
+        <div class="fact-label">Extensión</div>
+        <div class="fact-desc">Superficie máxima del área nuclear de la aldea</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">20<span class="unit">km</span></div>
+        <div class="fact-label">Red hidráulica</div>
+        <div class="fact-desc">Longitud de los canales de riego que partían del río Blanco</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">290<span class="unit">m²</span></div>
+        <div class="fact-label">Corrales</div>
+        <div class="fact-desc">Tamaño de los corrales de llamas para transporte comercial</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">3</div>
+        <div class="fact-label">Tipos de entierro</div>
+        <div class="fact-desc">Simples, de pozo y cámara, y urnas de neonatos</div>
+      </div>
+      <div class="fact">
+        <div class="fact-number">2<span class="unit">%</span></div>
+        <div class="fact-label">Pendiente de canales</div>
+        <div class="fact-desc">Pendiente máxima para riego controlado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="timeline">
+  <div class="timeline-inner">
+    <div class="timeline-eyebrow">Cronología</div>
+    <h2 class="timeline-title">El sitio en el tiempo</h2>
+    <div class="timeline-line">
+      <div class="timeline-events">
+        <div class="event">
+          <div class="event-year">1100</div>
+          <div class="event-label">Origen</div>
+          <div class="event-desc">Comienza el desarrollo agropecuario tardío en los valles preandinos.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1200–1400</div>
+          <div class="event-label">Auge</div>
+          <div class="event-desc">Red hidráulica, intercambio trasandino, ganadería de llama intensiva.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1460</div>
+          <div class="event-label">Declive</div>
+          <div class="event-desc">Se abandonan las labores agrícolas intensivas. Reorganización regional.</div>
+        </div>
+        <div class="event">
+          <div class="event-year">1480</div>
+          <div class="event-label">Dominio inca</div>
+          <div class="event-desc">Llegada del Tawantinsuyu. La aldea deja de funcionar como centro activo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FICHA TÉCNICA ============ -->
+<section class="ficha">
+  <div class="ficha-inner">
+    <div class="ficha-header">
+      <div class="ficha-eyebrow">Ficha técnica</div>
+      <h2>Datos del sitio</h2>
+    </div>
+    <div class="ficha-table">
+      <div class="ficha-row">
+        <div class="ficha-key">Provincia</div>
+        <div class="ficha-val">San Juan<span>República Argentina</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Departamento</div>
+        <div class="ficha-val">Iglesia<span>Valle homónimo</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Coordenadas aldea</div>
+        <div class="ficha-val">30°03′ S · 69°10′ O<span>Margen derecha del río Blanco</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Altitud</div>
+        <div class="ficha-val">1.653 <span>m.s.n.m.</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Período cultural</div>
+        <div class="ficha-val">Tardío preincaico<span>Agropecuario tardío</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Cronología</div>
+        <div class="ficha-val">1100 – 1490 d.C.<span>Auge: 1200 – 1400 d.C.</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Declaraciones</div>
+        <div class="ficha-val">Ley Prov. 7.300<span>Bien del Patrimonio Cultural</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">&nbsp;</div>
+        <div class="ficha-val">Dec. 2.154/09<span>Lugar Histórico Nacional</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Investigación</div>
+        <div class="ficha-val">Instituto Gambier<span>FFHA · UNSJ</span></div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-key">Relevamiento 3D</div>
+        <div class="ficha-val">DAMS S.R.L.<span>Fotogrametría · 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH ============ -->
+<section class="tech">
+  <div class="tech-inner">
+    <div>
+      <div class="tech-eyebrow">Relevamiento digital 2025</div>
+      <h2 class="tech-title">Fotogrametría con dron</h2>
+      <p>El modelo tridimensional que sostiene el recorrido virtual fue generado a partir de vuelos de dron y puntos de apoyo georreferenciados con GPS diferencial contra la estación permanente RODE de la Red RAMSAC nacional.</p>
+    </div>
+    <div class="tech-specs">
+      <dl>
+        <div><dt>Imágenes</dt><dd>1.185 <span>/ 100 %</span></dd></div>
+        <div><dt>GSD</dt><dd>2,58 <span>cm/px</span></dd></div>
+        <div><dt>Puntos</dt><dd>1,24 <span>M</span></dd></div>
+        <div><dt>RMS</dt><dd>0,013 <span>m</span></dd></div>
+        <div><dt>Altura vuelo</dt><dd>180 <span>m</span></dd></div>
+        <div><dt>Sistema</dt><dd>POSGAR 07 <span>Faja 2</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Angualasto</div>
+      <p class="footer-tagline">
+        Yacimiento arqueológico declarado Bien del Patrimonio Cultural Provincial (Ley N.º 7.300) y Lugar Histórico Nacional (Decreto 2.154/09).
+      </p>
+    </div>
+    <div class="footer-block">
+      <h4>Fuentes</h4>
+      <ul>
+        <li>Michieli, C. T.<em>Arqueología de Angualasto, 2015</em></li>
+        <li>Gambier, M.<em>Prehistoria de San Juan, 2000</em></li>
+        <li>Instituto Gambier · FFHA UNSJ</li>
+      </ul>
+    </div>
+    <div class="footer-block">
+      <h4>Relevamiento</h4>
+      <ul>
+        <li>DAMS S.R.L.<em>Topografía · fotogrametría</em></li>
+        <li>Arqueo Ambiental<em>Consultores arqueológicos</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© Angualasto · Guía patrimonial</span>
+    <span>San Juan · Argentina</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
